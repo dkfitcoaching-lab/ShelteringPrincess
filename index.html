@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Faith — Housing Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bk:#040406;--jet:#08080c;--char:#111116;--gra:#1a1a22;
+  --stl:#28283a;--sil:#55556a;--silL:#888898;--pearl:#c8c6c0;--wh:#f2efe8;
+  --teal:#00d2be;--tealB:#00ffe0;--tealD:rgba(0,210,190,0.55);
+  --tealG:rgba(0,210,190,0.07);--tealBr:rgba(0,210,190,0.18);
+  --red:#e03838;--redG:rgba(224,56,56,0.07);
+  --fd:'Cinzel',serif;--fb:'Rajdhani',sans-serif;--fm:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  min-height:100vh;min-height:100dvh}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,210,190,0.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,210,190,0.012) 1px,transparent 1px);background-size:60px 60px}
+.bg-glow1{position:fixed;top:-30%;right:-20%;width:70vw;height:70vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,210,190,0.04) 0%,transparent 55%);pointer-events:none;z-index:0}
+.bg-glow2{position:fixed;bottom:-40%;left:-15%;width:80vw;height:80vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,210,190,0.025) 0%,transparent 50%);pointer-events:none;z-index:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 8px rgba(0,210,190,0.15)}50%{box-shadow:0 0 22px rgba(0,210,190,0.35)}}
+@keyframes borderShimmer{0%{border-color:rgba(0,210,190,0.12)}50%{border-color:rgba(0,210,190,0.35)}100%{border-color:rgba(0,210,190,0.12)}}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px env(safe-area-inset-bottom);
+  position:relative;z-index:1;animation:fadeUp .6s ease}
+@media(min-width:600px){.wrap{padding:48px 24px 32px}}
+.neon-hr{height:1px;width:100%;margin-bottom:28px;
+  background:linear-gradient(90deg,transparent,rgba(0,210,190,0.25) 20%,rgba(0,210,190,0.6) 50%,rgba(0,210,190,0.25) 80%,transparent);
+  box-shadow:0 0 12px rgba(0,210,190,0.12)}
+.neon-hr-dim{height:1px;width:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,210,190,0.12) 50%,transparent)}
+.eyebrow{font-family:var(--fm);font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--tealD);font-weight:400;margin-bottom:6px}
+.title{font-family:var(--fd);font-size:clamp(24px,7vw,42px);font-weight:800;
+  color:var(--wh);letter-spacing:2px;line-height:1.1;
+  background:linear-gradient(135deg,var(--wh) 0%,#b8b4ac 40%,var(--wh) 60%,#c0bdb6 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.addr{font-family:var(--fm);font-size:11px;color:var(--stl);margin-top:6px;
+  font-weight:300;letter-spacing:.8px;line-height:1.6}
+.cta-phone{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  padding:12px 22px;border-radius:2px;text-decoration:none;
+  background:linear-gradient(135deg,rgba(0,210,190,0.08),rgba(0,210,190,0.03));
+  border:1px solid rgba(0,210,190,0.3);color:var(--teal);
+  font-family:var(--fm);font-size:14px;font-weight:500;letter-spacing:1.5px;
+  box-shadow:0 0 18px rgba(0,210,190,0.08),inset 0 1px 0 rgba(255,255,255,0.03);
+  transition:all .3s;animation:neonPulse 3s ease-in-out infinite}
+.cta-phone:active{transform:scale(.97);box-shadow:0 0 30px rgba(0,210,190,0.2)}
+.urgency{margin:24px 0;padding:16px 18px;border-radius:3px;
+  background:linear-gradient(135deg,rgba(224,56,56,0.05),rgba(0,210,190,0.02));
+  border:1px solid rgba(224,56,56,0.2);box-shadow:0 0 20px rgba(224,56,56,0.04);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.urg-badge{width:54px;height:54px;border-radius:3px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(224,56,56,0.1),rgba(224,56,56,0.04));
+  border:1px solid rgba(224,56,56,0.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 12px rgba(224,56,56,0.08)}
+.urg-num{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--red);animation:glow 2s ease infinite}
+.urg-lbl{font-family:var(--fm);font-size:7px;color:rgba(224,56,56,0.4);letter-spacing:2px;text-transform:uppercase}
+.urg-txt{flex:1;min-width:150px}
+.urg-h{font-family:var(--fd);font-size:14px;font-weight:600;color:#ddb8a0;letter-spacing:.5px}
+.urg-sub{font-family:var(--fm);font-size:10px;color:#6a5a50;margin-top:2px;letter-spacing:.5px}
+.special{padding:7px 14px;border-radius:2px;white-space:nowrap;
+  background:var(--tealG);border:1px solid var(--tealBr);
+  font-family:var(--fm);font-size:9px;color:var(--tealD);font-weight:500;letter-spacing:1px;
+  box-shadow:0 0 10px rgba(0,210,190,0.05)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}
+@media(max-width:500px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:10px;border-radius:2px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.012),rgba(255,255,255,0.004));
+  border:1px solid rgba(255,255,255,0.025)}
+.stat-l{font-family:var(--fm);font-size:8px;color:var(--stl);letter-spacing:2px;text-transform:uppercase}
+.stat-v{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--pearl);margin-top:2px}
+.filters{display:flex;gap:6px;margin:22px 0 16px;flex-wrap:wrap;align-items:center}
+.flbl{font-family:var(--fm);font-size:8px;color:var(--stl);letter-spacing:3px;text-transform:uppercase;margin-right:2px}
+.fbtn{padding:7px 14px;border-radius:2px;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.008);
+  color:var(--stl);font-family:var(--fm);font-size:10px;font-weight:400;
+  letter-spacing:1px;text-transform:uppercase;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.fbtn.on{border-color:rgba(0,210,190,0.4);background:var(--tealG);
+  color:var(--teal);font-weight:500;box-shadow:0 0 10px rgba(0,210,190,0.08)}
+.spc{flex:1;min-width:8px}
+.units{display:flex;flex-direction:column;gap:10px}
+.card{padding:18px;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(135deg,rgba(255,255,255,0.012),rgba(255,255,255,0.003));
+  border:1px solid rgba(255,255,255,0.035);transition:all .3s;animation:fadeUp .4s ease both}
+.card:active{transform:scale(.995)}
+.card.tp{border-color:rgba(0,210,190,0.2);
+  background:linear-gradient(135deg,rgba(0,210,190,0.03),rgba(0,210,190,0.005));
+  box-shadow:0 0 18px rgba(0,210,190,0.04)}
+.card.ohio{border-color:rgba(0,210,190,0.3);
+  background:linear-gradient(135deg,rgba(0,210,190,0.04),rgba(0,210,190,0.008));
+  box-shadow:0 0 25px rgba(0,210,190,0.06);animation:borderShimmer 4s ease infinite}
+.ch{display:flex;flex-direction:column;gap:12px}
+.ch-top{display:flex;align-items:center;gap:14px}
+.ch-ico{width:56px;height:56px;border-radius:3px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.025),rgba(255,255,255,0.008));
+  border:1px solid rgba(255,255,255,0.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ch-ico.oh{background:linear-gradient(135deg,rgba(0,210,190,0.1),rgba(0,210,190,0.03));
+  border-color:rgba(0,210,190,0.25);box-shadow:0 0 12px rgba(0,210,190,0.08)}
+.ico-sub{font-family:var(--fm);font-size:7px;color:var(--stl);letter-spacing:2px;text-transform:uppercase}
+.ico-num{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--wh)}
+.ico-num.oh{color:var(--teal);font-size:14px}
+.ico-fl{font-family:var(--fm);font-size:7px;color:var(--stl);letter-spacing:1px}
+.ch-info{flex:1;min-width:0}
+.ch-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-type{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--wh);letter-spacing:1px}
+.ch-model{font-family:var(--fm);padding:2px 7px;border-radius:1px;font-size:9px;
+  letter-spacing:1px;background:rgba(255,255,255,0.02);color:var(--sil);border:1px solid rgba(255,255,255,0.03)}
+.badge{padding:3px 9px;border-radius:1px;font-family:var(--fm);font-size:8px;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.b-tp{background:rgba(0,210,190,0.1);border:1px solid rgba(0,210,190,0.45);color:var(--teal);box-shadow:0 0 10px rgba(0,210,190,0.2)}
+.b-st{background:rgba(0,210,190,0.06);border:1px solid rgba(0,210,190,0.25);color:#00b8a6}
+.b-gd{background:rgba(160,170,180,0.06);border:1px solid rgba(160,170,180,0.2);color:#a0aab4}
+.b-bg{background:rgba(200,180,140,0.06);border:1px solid rgba(200,180,140,0.2);color:#c8b48c}
+.b-wt{background:rgba(100,90,90,0.06);border:1px solid rgba(100,90,90,0.2);color:#786464}
+.b-dr{background:rgba(0,210,190,0.14);border:1px solid rgba(0,210,190,0.5);color:var(--tealB);box-shadow:0 0 16px rgba(0,210,190,0.3)}
+.apr{font-family:var(--fm);font-size:8px;color:rgba(0,210,190,0.45);letter-spacing:1px}
+.ch-meta{font-family:var(--fm);font-size:11px;color:var(--stl);margin-top:3px;font-weight:300}
+.ch-price{display:flex;align-items:baseline;justify-content:space-between;
+  padding-top:10px;border-top:1px solid rgba(255,255,255,0.025)}
+.price-n{font-family:var(--fd);font-weight:400;color:var(--wh);letter-spacing:1px;font-size:28px;
+  text-shadow:0 0 30px rgba(255,255,255,0.03)}
+.price-n.oh{color:var(--teal);text-shadow:0 0 25px rgba(0,210,190,0.2);font-size:32px;font-weight:600}
+.price-s{font-family:var(--fm);font-size:9px;color:var(--stl);letter-spacing:1px}
+.arrow{font-family:var(--fd);font-size:16px;color:var(--stl);transition:transform .3s;margin-left:8px}
+.arrow.open{transform:rotate(180deg)}
+.ex{padding-top:18px;margin-top:16px;border-top:1px solid rgba(255,255,255,0.03);animation:fadeUp .25s ease}
+.ex-box{padding:14px 16px;margin-bottom:14px;border-radius:2px;
+  background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.025)}
+.ex-box.oh{background:rgba(0,210,190,0.03);border-color:rgba(0,210,190,0.1)}
+.slbl{font-family:var(--fm);font-size:8px;color:var(--stl);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.atxt{font-size:13px;color:var(--sil);line-height:1.8}
+.atxt.oh{color:rgba(0,210,190,0.65)}
+.ftags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.ftag{padding:4px 10px;border-radius:1px;font-size:11px;font-weight:500;letter-spacing:.3px;
+  background:rgba(0,210,190,0.02);border:1px solid rgba(0,210,190,0.08);color:rgba(0,210,190,0.45)}
+.cgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:500px){.cgrid{grid-template-columns:1fr 1fr}}
+.crow{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;color:var(--sil)}
+.cval{font-family:var(--fm);font-size:11px;color:var(--silL)}
+.cdiv{padding-top:6px;margin-top:6px;border-top:1px solid rgba(255,255,255,0.03);font-weight:600;color:var(--wh)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.mcard{padding:7px 9px;border-radius:1px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+.mcard.hl{background:rgba(0,210,190,0.04);border-color:rgba(0,210,190,0.12)}
+.ml{font-family:var(--fm);font-size:8px;color:var(--stl);letter-spacing:1px}
+.mv{font-family:var(--fd);font-size:13px;font-weight:600;color:var(--silL);margin-top:1px}
+.mv.hl{color:var(--teal)}
+.toggle{display:block;width:100%;margin:22px 0 8px;padding:13px;border-radius:2px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  text-align:center;transition:all .3s;
+  background:rgba(255,255,255,0.008);border:1px solid rgba(255,255,255,0.04);color:var(--stl)}
+.toggle:active{transform:scale(.98)}
+.toggle.on{background:var(--tealG);border-color:rgba(0,210,190,0.3);
+  color:var(--teal);box-shadow:0 0 14px rgba(0,210,190,0.08)}
+.sect{margin-top:28px}
+.stitle{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--wh);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid rgba(0,210,190,0.08)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px}
+.aitem{padding:6px 10px;font-size:12px;color:var(--stl);display:flex;align-items:center;gap:7px}
+.adot{color:rgba(0,210,190,0.3);font-size:5px}
+.colbtn{width:100%;text-align:left;padding:13px 16px;border-radius:2px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  background:rgba(255,255,255,0.006);border:1px solid rgba(255,255,255,0.025);
+  color:var(--sil);font-family:var(--fd);font-size:13px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center}
+.colbody{padding:16px;background:rgba(255,255,255,0.004);
+  border:1px solid rgba(255,255,255,0.025);border-top:none;animation:fadeUp .25s ease}
+.fgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:500px){.fgrid{grid-template-columns:1fr 1fr}}
+.frow{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;color:var(--stl);
+  border-bottom:1px solid rgba(255,255,255,0.012)}
+.fv{font-family:var(--fm);font-size:11px;color:var(--silL)}
+.pinfo{font-size:11px;color:var(--stl);line-height:1.9}
+.abox{margin-top:24px;padding:20px 18px;border-radius:3px;
+  background:linear-gradient(135deg,rgba(0,210,190,0.025),rgba(0,210,190,0.005));
+  border:1px solid rgba(0,210,190,0.12);box-shadow:0 0 20px rgba(0,210,190,0.025)}
+.astep{font-size:13px;color:var(--sil);line-height:2.6}
+.anum{font-family:var(--fm);font-weight:600;font-size:11px}
+.anum.r{color:var(--red)}.anum.t{color:var(--teal)}.anum.b{color:var(--tealB)}
+.ahl{color:var(--pearl)}
+.rbox{margin-top:18px;padding:16px 18px;border-radius:2px;
+  background:rgba(255,255,255,0.006);border:1px solid rgba(255,255,255,0.02)}
+.rtxt{font-size:12px;color:var(--stl);line-height:1.9;font-style:italic}
+.rattr{font-family:var(--fm);font-size:9px;color:var(--stl);margin-top:8px;letter-spacing:1px}
+.sbox{margin-top:18px;padding:12px 16px;border-radius:1px;
+  background:rgba(255,255,255,0.003);border:1px solid rgba(255,255,255,0.012)}
+.stxt{font-family:var(--fm);font-size:8px;color:var(--stl);line-height:1.9;letter-spacing:.5px}
+.stxt b{color:var(--sil);font-weight:500}
+.foot{text-align:center;padding:24px 0 16px;
+  font-family:var(--fd);font-size:10px;color:#14121a;letter-spacing:4px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow1"></div>
+<div class="bg-glow2"></div>
+<div class="wrap">
+  <div class="neon-hr"></div>
+  <div class="eyebrow">Emergency Housing · Floor 3 · Under $2K</div>
+  <h1 class="title">ASPIRE AT GRAND CANYON</h1>
+  <div class="addr">9950 W Tropicana Ave, Las Vegas, NV 89147<br>Open Daily 9am–6pm · Managed by Ovation</div>
+  <a href="tel:+17252373620" class="cta-phone">✆ &nbsp;(725) 237-3620</a>
+  <div class="urgency">
+    <div class="urg-badge"><div class="urg-num" id="days"></div><div class="urg-lbl">Days</div></div>
+    <div class="urg-txt">
+      <div class="urg-h" id="urgH"></div>
+      <div class="urg-sub">3 of 5 units under $2K ready by deadline</div>
+    </div>
+    <div class="special">1 MONTH FREE · 12-MO LEASE</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-l">Built</div><div class="stat-v">2020</div></div>
+    <div class="stat"><div class="stat-l">Stories</div><div class="stat-v">3</div></div>
+    <div class="stat"><div class="stat-l">Rating</div><div class="stat-v">5.0 ★</div></div>
+    <div class="stat"><div class="stat-l">Deposit</div><div class="stat-v">$500</div></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="units" id="units"></div>
+  <button class="toggle" id="ohioBtn">◇ Show the Real Option</button>
+  <div class="sect">
+    <div class="stitle">Community Amenities</div>
+    <div class="agrid" id="amen"></div>
+  </div>
+  <div class="sect">
+    <button class="colbtn" id="feeBtn"><span>Monthly Fees & Parking</span><span id="feeArr" style="transition:transform .3s">▾</span></button>
+    <div id="feeBody" style="display:none"></div>
+  </div>
+  <div class="abox">
+    <div class="stitle">Action Plan</div>
+    <div class="astep"><span class="anum r">① TODAY</span> — Call <span class="ahl">(725) 237-3620</span>. Open 9–6 daily. Schedule a tour.</div>
+    <div class="astep"><span class="anum t">② THIS WEEKEND</span> — Tour <span class="ahl">Unit 3027</span> (1BR $1,716) and <span class="ahl">Unit 3016</span> (2BR $1,801).</div>
+    <div class="astep"><span class="anum t">③ APPLY</span> — $60 app fee. Bring ID + proof of income. Need ~$62K–$65K/yr.</div>
+    <div class="astep"><span class="anum t">④ MOVE-IN</span> — ~$1,060 upfront. First month may be FREE (12-mo lease special).</div>
+    <div class="astep"><span class="anum b">⑤ TOP PICK</span> — <span class="ahl">Unit 3016</span>: 2BR/2BA, 1,157 sqft, $1,801/mo · $1.56/sqft · Mar 24</div>
+  </div>
+  <div class="rbox">
+    <div class="slbl">Verified Resident · 5.0 ★</div>
+    <div class="rtxt">"Seamless move-in. Space far exceeds expectations. Beautiful mountain views — the loft is incredible. Amenities always clean and available. Safe community, great area near shopping and freeways. Highly recommend."</div>
+    <div class="rattr">— Verified Resident · Apartments.com · July 2023</div>
+  </div>
+  <div class="sbox">
+    <div class="stxt"><b>DATA</b> — Apartments.com · ApartmentHomeLiving · ApartmentList · ApartmentFinder · Ovation — March 20, 2026. Prices are total monthly incl. fees (±$20–30 between sources). Verify with leasing office.</div>
+  </div>
+  <div class="foot">Built for Faith · DK Fit · 2026</div>
+  <div class="neon-hr-dim"></div>
+</div>
+<script>
+var U=[
+  {u:"3016",m:"2AE",bd:2,ba:2,sf:1157,pr:1801,av:"Mar 24",a1:1,ps:1.56,
+   ft:["Open Layout","Patio/Balcony","In-Unit W/D","Central A/C","Dishwasher","Microwave","Island Kitchen","Ceiling Fan","Red Rock Views","Walk-In Closets","Large Closets","Cable Ready"],
+   hl:"THE BEST VALUE ON FLOOR 3. Two bedrooms and two baths at $1,801 — lowest price-per-sqft at $1.56. Available March 24, perfect for April 1 move-in. Second bedroom works as a dedicated office.",
+   rc:"TOP PICK",cc:"tp"},
+  {u:"3027",m:"1A",bd:1,ba:1,sf:756,pr:1716,av:"Now",a1:1,ps:2.27,
+   ft:["Open Layout","Patio/Balcony","In-Unit W/D","Central A/C","Dishwasher","Microwave","Island Kitchen","Ceiling Fan","Mountain Views","Large Closets","Cable Ready"],
+   hl:"Strong 1BR with good natural light. Available now — strongest 1-bedroom for April 1 move-in.",rc:"STRONG",cc:""},
+  {u:"3007",m:"1A",bd:1,ba:1,sf:756,pr:1781,av:"Now",a1:1,ps:2.36,
+   ft:["Open Layout","Patio/Balcony","In-Unit W/D","Central A/C","Dishwasher","Microwave","Island Kitchen","Ceiling Fan","Mountain Views","Large Closets","Cable Ready"],
+   hl:"Same 1A layout as 3027, $65/mo more. Near building entrance. Available now.",rc:"GOOD",cc:""},
+  {u:"3133",m:"1C",bd:1,ba:1,sf:667,pr:1635,av:"Apr 7",a1:0,ps:2.45,
+   ft:["Compact Layout","Patio/Balcony","In-Unit W/D","Central A/C","Dishwasher","Microwave","Ceiling Fan","Large Closets","Cable Ready"],
+   hl:"Lowest rent but smallest at 667 sqft. Apr 7 — one week past deadline. May need temp housing.",rc:"BUDGET",cc:""},
+  {u:"3050",m:"2B",bd:2,ba:2,sf:1094,pr:1859,av:"May 30",a1:0,ps:1.70,
+   ft:["Open Layout","Patio/Balcony","In-Unit W/D","Central A/C","Dishwasher","Microwave","Island Kitchen","Ceiling Fan","Views","Large Closets","Cable Ready"],
+   hl:"Solid 2BR but not until late May — 2 months past deadline. Only viable with extended temp housing.",rc:"WAIT",cc:""}
+];
+var OH={u:"DK-01",m:"SHADOW CREEK",bd:2,ba:2,sf:1175,pr:0,av:"Now — Always",a1:1,ps:0,
+  ft:["Private Entry","Full-Size W/D","Central A/C","Pool (Summer)","Tennis & Pickleball","Fitness Center","Sauna","Garage Available","Eat-In Kitchen","Near I-71 & I-77","Top Schools","Metroparks","Zero Commute"],
+  hl:"11385 Somerset Dr, North Royalton, OH 44133 — Shadow Creek. Private entry condo. Rent: $0. Utilities: Covered. Commute: 0 min. Second bedroom = workspace. Come build the empire. You wouldn't even have to work. Just saying. \u{1F5A4}",
+  rc:"THE DREAM",cc:"ohio",oh:1};
+var AM=["Resort Pool & Spa","24-Hr Fitness","Clubhouse & Lounge","Gated Access","Elevator","Package Service","TV Lounge","Library/Study","Sundeck","On-Site Maintenance","On-Site Mgmt","Community Wi-Fi","Lifestyle Events","Pet Friendly","EV Charging","Storage ($30/mo)","Red Rock Views","Nespresso Kitchen"];
+var MI=[{l:"Deposit",v:"$500"},{l:"App Fee",v:"$60"},{l:"Admin",v:"$300"},{l:"Cleaning",v:"$150"},{l:"Fob",v:"$50+"},{l:"Est. Total",v:"$1,060+",h:1}];
+var UT=[{n:"Common Electric",v:"$31"},{n:"Common Gas",v:"$5"},{n:"Water",v:"$22–28"},{n:"Sewer",v:"$15"},{n:"Trash",v:"$15"},{n:"Utility Admin",v:"$6"},{n:"Lifestyle",v:"$45"}];
+var PK=[{t:"Detached Garage",c:"$95/mo"},{t:"Direct-Access",c:"$145/mo"},{t:"EV Garage",c:"$175/mo"}];
+var BC={"TOP PICK":"b-tp",STRONG:"b-st",GOOD:"b-gd",BUDGET:"b-bg",WAIT:"b-wt","THE DREAM":"b-dr"};
+
+var flt=“u2k”,srt=“value”,exp=null,ohio=false,fees=false;
+
+function d(){return Math.max(0,Math.ceil((new Date(“2026-04-01”)-new Date())/864e5))}
+
+function rf(){
+var c=document.getElementById(“filters”),h=”<span class='flbl'>Filter</span>”;
+[[“u2k”,“Under $2K (5)”],[“a1”,“Apr 1”],[“1b”,“1 Bed”],[“2b”,“2 Bed”],[“all”,“All”]].forEach(function(x){
+h+=”<button class='fbtn"+(flt===x[0]?" on":"")+"' data-f='"+x[0]+"'>”+x[1]+”</button>”});
+h+=”<span class='spc'></span><span class='flbl'>Sort</span>”;
+[[“value”,”$/sqft”],[“price”,“Price”],[“size”,“Size”]].forEach(function(x){
+h+=”<button class='fbtn"+(srt===x[0]?" on":"")+"' data-s='"+x[0]+"'>”+x[1]+”</button>”});
+c.innerHTML=h;
+c.querySelectorAll(”[data-f]”).forEach(function(b){b.onclick=function(){flt=b.dataset.f;rf();ru()}});
+c.querySelectorAll(”[data-s]”).forEach(function(b){b.onclick=function(){srt=b.dataset.s;rf();ru()}});
+}
+
+function gu(){
+var a=ohio?U.concat([OH]):U.slice();
+a=a.filter(function(x){if(x.oh)return true;
+if(flt===“u2k”)return x.pr<2000;if(flt===“a1”)return x.a1;
+if(flt===“1b”)return x.bd===1;if(flt===“2b”)return x.bd===2;return true});
+a.sort(function(a,b){if(a.oh)return 1;if(b.oh)return -1;
+if(srt===“value”)return a.ps-b.ps;if(srt===“price”)return a.pr-b.pr;
+if(srt===“size”)return b.sf-a.sf;return 0});
+return a;
+}
+
+function ru(){
+var c=document.getElementById(“units”),arr=gu(),h=””;
+arr.forEach(function(u,i){
+var o=u.oh,e=exp===u.u;
+h+=”<div class='card "+u.cc+"' data-u='"+u.u+"' style='animation-delay:"+i*0.05+"s'>”;
+h+=”<div class='ch'><div class='ch-top'>”;
+h+=”<div class='ch-ico"+(o?" oh":"")+"'>”;
+h+=”<div class=‘ico-sub’”+(o?” style=‘color:rgba(0,210,190,0.4)’”:””)+”>”+( o?“HOME”:“UNIT”)+”</div>”;
+h+=”<div class='ico-num"+(o?" oh":"")+"'>”+(o?“OH”:u.u)+”</div>”;
+h+=”<div class=‘ico-fl’”+(o?” style=‘color:rgba(0,210,190,0.3)’”:””)+”>”+( o?“44133”:“FL 3”)+”</div></div>”;
+h+=”<div class='ch-info'><div class='ch-tags'>”;
+h+=”<span class='ch-type'>”+u.bd+“BR · “+u.ba+“BA</span>”;
+h+=”<span class='ch-model'>”+u.m+”</span>”;
+h+=”<span class='badge "+(BC[u.rc]||"b-gd")+"'>”+u.rc+”</span>”;
+if(u.a1&&!o)h+=”<span class='apr'>✓ APR 1</span>”;
+h+=”</div><div class='ch-meta'>”+u.sf.toLocaleString()+” sqft · “+(o?“11385 Somerset Dr, North Royalton OH”:“Available “+u.av)+”</div></div></div>”;
+h+=”<div class='ch-price'><div><span class='price-n"+(o?" oh":"")+"'>”+(o?”$0”:”$”+u.pr.toLocaleString())+”</span></div>”;
+h+=”<div style='display:flex;align-items:center'><span class='price-s'>”+(o?”/ MO · FOREVER”:”/ MO · $”+u.ps.toFixed(2)+”/SQFT”)+”</span>”;
+h+=”<span class='arrow"+(e?" open":"")+"'>▾</span></div></div></div>”;
+if(e){
+h+=”<div class='ex'><div class='ex-box"+(o?" oh":"")+"'><div class=‘slbl’”+(o?” style=‘color:rgba(0,210,190,0.35)’”:””)+”>Analysis</div>”;
+h+=”<div class='atxt"+(o?" oh":"")+"'>”+u.hl+”</div></div>”;
+h+=”<div class='slbl'>Features</div><div class='ftags'>”;
+u.ft.forEach(function(f){h+=”<span class='ftag'>”+f+”</span>”});
+h+=”</div>”;
+if(!o){
+h+=”<div class='cgrid'><div><div class='slbl'>Monthly</div>”;
+[[“Rent (incl. fees)”,”$”+u.pr.toLocaleString()],[”+ Parking (opt.)”,”$95–175”],[”+ Damage Waiver”,”$12”],[”+ Storage”,”$30”]].forEach(function(r){
+h+=”<div class='crow'><span>”+r[0]+”</span><span class='cval'>”+r[1]+”</span></div>”});
+h+=”<div class='crow cdiv'><span>Income Req (3x)</span><span class='cval' style='color:var(--tealD)'>~$”+(u.pr*36).toLocaleString()+”/yr</span></div>”;
+h+=”</div><div><div class='slbl'>Move-In</div><div class='mgrid'>”;
+MI.forEach(function(m){h+=”<div class='mcard"+(m.h?" hl":"")+"'><div class='ml'>”+m.l+”</div><div class='mv"+(m.h?" hl":"")+"'>”+m.v+”</div></div>”});
+h+=”</div></div></div>”;
+}
+h+=”</div>”;
+}
+h+=”</div>”;
+});
+c.innerHTML=h;
+c.querySelectorAll(”[data-u]”).forEach(function(el){el.onclick=function(){exp=exp===el.dataset.u?null:el.dataset.u;ru()}});
+}
+
+function init(){
+var dd=d();
+document.getElementById(“days”).textContent=dd;
+document.getElementById(“urgH”).textContent=dd+” days until April 1st deadline”;
+rf();ru();
+document.getElementById(“amen”).innerHTML=AM.map(function(a){return”<div class='aitem'><span class='adot'>◆</span>”+a+”</div>”}).join(””);
+var fb=”<div class='colbody'><div class='fgrid'><div><div class='slbl'>Utilities (in listed price)</div>”;
+UT.forEach(function(f){fb+=”<div class='frow'><span>”+f.n+”</span><span class='fv'>”+f.v+”</span></div>”});
+fb+=”</div><div><div class='slbl'>Parking</div>”;
+PK.forEach(function(p){fb+=”<div class='frow'><span>”+p.t+”</span><span class='fv'>”+p.c+”</span></div>”});
+fb+=”<div class='slbl' style='margin-top:14px'>Pets</div>”;
+fb+=”<div class='pinfo'>Small (≤20"): $350 + $30/mo<br>Large (21–29"): $450 + $40/mo<br>Max 2 · Must be spayed/neutered</div>”;
+fb+=”</div></div></div>”;
+document.getElementById(“feeBody”).innerHTML=fb;
+document.getElementById(“feeBtn”).onclick=function(){fees=!fees;document.getElementById(“feeBody”).style.display=fees?“block”:“none”;document.getElementById(“feeArr”).style.transform=fees?“rotate(180deg)”:“rotate(0)”};
+document.getElementById(“ohioBtn”).onclick=function(){ohio=!ohio;var b=document.getElementById(“ohioBtn”);b.className=“toggle”+(ohio?” on”:””);b.textContent=ohio?“◆ Ohio Option Active”:“◇ Show the Real Option”;ru()};
+}
+init();
+</script>
+
+</body>
+</html>
