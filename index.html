@@ -49,7 +49,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   color:var(--wh);letter-spacing:2px;line-height:1.1;
   background:linear-gradient(135deg,var(--wh) 0%,#b8b4ac 40%,var(--wh) 60%,#c0bdb6 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.addr{font-family:var(--fm);font-size:11px;color:var(--stl);margin-top:6px;
+.addr{font-family:var(--fm);font-size:11px;color:var(--sil);margin-top:6px;
   font-weight:300;letter-spacing:.8px;line-height:1.6}
 .cta-phone{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
   padding:12px 22px;border-radius:2px;text-decoration:none;
@@ -58,6 +58,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   font-family:var(--fm);font-size:14px;font-weight:500;letter-spacing:1.5px;
   box-shadow:0 0 18px rgba(0,210,190,0.08),inset 0 1px 0 rgba(255,255,255,0.03);
   transition:all .3s;animation:neonPulse 3s ease-in-out infinite}
+.cta-phone:hover{background:linear-gradient(135deg,rgba(0,210,190,0.14),rgba(0,210,190,0.06));border-color:rgba(0,210,190,0.5);box-shadow:0 0 28px rgba(0,210,190,0.18),inset 0 1px 0 rgba(255,255,255,0.05)}
 .cta-phone:active{transform:scale(.97);box-shadow:0 0 30px rgba(0,210,190,0.2)}
 .urgency{margin:24px 0;padding:16px 18px;border-radius:3px;
   background:linear-gradient(135deg,rgba(224,56,56,0.05),rgba(0,210,190,0.02));
@@ -90,6 +91,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.008);
   color:var(--stl);font-family:var(--fm);font-size:10px;font-weight:400;
   letter-spacing:1px;text-transform:uppercase;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.fbtn:hover{border-color:rgba(255,255,255,0.1);background:rgba(255,255,255,0.018);color:var(--silL)}
 .fbtn.on{border-color:rgba(0,210,190,0.4);background:var(--tealG);
   color:var(--teal);font-weight:500;box-shadow:0 0 10px rgba(0,210,190,0.08)}
 .spc{flex:1;min-width:8px}
@@ -98,9 +100,11 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   background:linear-gradient(135deg,rgba(255,255,255,0.012),rgba(255,255,255,0.003));
   border:1px solid rgba(255,255,255,0.035);transition:all .3s;animation:fadeUp .4s ease both}
 .card:active{transform:scale(.995)}
+.card:hover{border-color:rgba(255,255,255,0.07);background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.006))}
 .card.tp{border-color:rgba(0,210,190,0.2);
   background:linear-gradient(135deg,rgba(0,210,190,0.03),rgba(0,210,190,0.005));
   box-shadow:0 0 18px rgba(0,210,190,0.04)}
+.card.tp:hover{border-color:rgba(0,210,190,0.35);box-shadow:0 0 24px rgba(0,210,190,0.08)}
 .card.ohio{border-color:rgba(0,210,190,0.3);
   background:linear-gradient(135deg,rgba(0,210,190,0.04),rgba(0,210,190,0.008));
   box-shadow:0 0 25px rgba(0,210,190,0.06);animation:borderShimmer 4s ease infinite}
@@ -165,9 +169,11 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;
   text-align:center;transition:all .3s;
   background:rgba(255,255,255,0.008);border:1px solid rgba(255,255,255,0.04);color:var(--stl)}
+.toggle:hover{border-color:rgba(255,255,255,0.08);background:rgba(255,255,255,0.014);color:var(--silL)}
 .toggle:active{transform:scale(.98)}
 .toggle.on{background:var(--tealG);border-color:rgba(0,210,190,0.3);
   color:var(--teal);box-shadow:0 0 14px rgba(0,210,190,0.08)}
+.toggle.on:hover{border-color:rgba(0,210,190,0.5);box-shadow:0 0 20px rgba(0,210,190,0.14)}
 .sect{margin-top:28px}
 .stitle{font-family:var(--fd);font-size:14px;font-weight:600;color:var(--wh);
   letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;
@@ -180,7 +186,8 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   background:rgba(255,255,255,0.006);border:1px solid rgba(255,255,255,0.025);
   color:var(--sil);font-family:var(--fd);font-size:13px;font-weight:600;
   letter-spacing:2px;text-transform:uppercase;
-  display:flex;justify-content:space-between;align-items:center}
+  display:flex;justify-content:space-between;align-items:center;transition:all .25s}
+.colbtn:hover{background:rgba(255,255,255,0.014);border-color:rgba(255,255,255,0.06);color:var(--pearl)}
 .colbody{padding:16px;background:rgba(255,255,255,0.004);
   border:1px solid rgba(255,255,255,0.025);border-top:none;animation:fadeUp .25s ease}
 .fgrid{display:grid;grid-template-columns:1fr;gap:14px}
@@ -212,12 +219,12 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
 <div class="bg-grid"></div>
 <div class="bg-glow1"></div>
 <div class="bg-glow2"></div>
-<div class="wrap">
+<main class="wrap" role="main" aria-label="Faith — Housing Search">
   <div class="neon-hr"></div>
   <div class="eyebrow">Emergency Housing · Floor 3 · Under $2K</div>
   <h1 class="title">ASPIRE AT GRAND CANYON</h1>
   <div class="addr">9950 W Tropicana Ave, Las Vegas, NV 89147<br>Open Daily 9am–6pm · Managed by Ovation</div>
-  <a href="tel:+17252373620" class="cta-phone">✆ &nbsp;(725) 237-3620</a>
+  <a href="tel:+17252373620" class="cta-phone" aria-label="Call Aspire at Grand Canyon leasing office">✆ &nbsp;(725) 237-3620</a>
   <div class="urgency">
     <div class="urg-badge"><div class="urg-num" id="days"></div><div class="urg-lbl">Days</div></div>
     <div class="urg-txt">
@@ -261,7 +268,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   </div>
   <div class="foot">Built for Faith · DK Fit · 2026</div>
   <div class="neon-hr-dim"></div>
-</div>
+</main>
 <script>
 var U=[
   {u:"3016",m:"2AE",bd:2,ba:2,sf:1157,pr:1801,av:"Mar 24",a1:1,ps:1.56,
@@ -293,7 +300,10 @@ var BC={"TOP PICK":"b-tp",STRONG:"b-st",GOOD:"b-gd",BUDGET:"b-bg",WAIT:"b-wt","T
 
 var flt=“u2k”,srt=“value”,exp=null,ohio=false,fees=false;
 
-function d(){return Math.max(0,Math.ceil((new Date(“2026-04-01”)-new Date())/864e5))}
+function d(){
+  var now=new Date(),dead=new Date(“2026-04-01T00:00:00”);
+  return Math.max(0,Math.ceil((dead-now)/864e5));
+}
 
 function rf(){
 var c=document.getElementById(“filters”),h=”<span class='flbl'>Filter</span>”;
@@ -363,7 +373,7 @@ c.querySelectorAll(”[data-u]”).forEach(function(el){el.onclick=function(){ex
 function init(){
 var dd=d();
 document.getElementById(“days”).textContent=dd;
-document.getElementById(“urgH”).textContent=dd+” days until April 1st deadline”;
+document.getElementById(“urgH”).textContent=dd>0?dd+” day”+(dd===1?””:”s”)+” until April 1st deadline”:”April 1st deadline reached”;
 rf();ru();
 document.getElementById(“amen”).innerHTML=AM.map(function(a){return”<div class='aitem'><span class='adot'>◆</span>”+a+”</div>”}).join(””);
 var fb=”<div class='colbody'><div class='fgrid'><div><div class='slbl'>Utilities (in listed price)</div>”;
