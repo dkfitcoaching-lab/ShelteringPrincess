@@ -116,13 +116,15 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   color:var(--teal);font-weight:500;box-shadow:0 0 10px rgba(0,210,190,0.08),inset 0 0 12px rgba(0,210,190,0.03)}
 .spc{flex:1;min-width:8px}
 .units{display:flex;flex-direction:column;gap:10px}
-.card{padding:18px;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+.card{padding:18px;border-radius:3px;-webkit-tap-highlight-color:transparent;
   background:linear-gradient(135deg,rgba(255,255,255,0.012),rgba(255,255,255,0.003));
   border:1px solid rgba(255,255,255,0.035);
-  transition:border-color .3s,background .3s,box-shadow .3s,transform .15s;
-  animation:fadeUp .35s ease both}
-@media(prefers-reduced-motion:reduce){.card{animation:none}}
-.card:active{transform:scale(.985) translateY(0);transition-duration:.1s}
+  transition:border-color .3s,background .3s,box-shadow .3s,transform .15s}
+.card.anim{animation:fadeUp .35s ease both}
+.ch{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card.anim{animation:none}}
+.ch:active{transform:scale(.985) translateY(0);transition-duration:.1s}
+.ch:hover~.ch-price,.ch:hover{opacity:.85}
 .card:hover{border-color:rgba(255,255,255,0.07);
   background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.006));
   box-shadow:0 4px 20px rgba(0,0,0,0.25);transform:translateY(-2px)}
@@ -324,7 +326,7 @@ var UT=[{n:"Common Electric",v:"$31"},{n:"Common Gas",v:"$5"},{n:"Water",v:"$22�
 var PK=[{t:"Detached Garage",c:"$95/mo"},{t:"Direct-Access",c:"$145/mo"},{t:"EV Garage",c:"$175/mo"}];
 var BC={"TOP PICK":"b-tp",STRONG:"b-st",GOOD:"b-gd",BUDGET:"b-bg",WAIT:"b-wt","THE DREAM":"b-dr"};
 
-var flt=“u2k”,srt=“value”,exp=null,ohio=false,fees=false;
+var flt=”u2k”,srt=”value”,exp=null,ohio=false,fees=false,firstRender=true;
 
 function d(){
   var now=new Date(),dead=new Date(“2026-04-01T00:00:00”);
@@ -358,7 +360,7 @@ function ru(){
 var c=document.getElementById(“units”),arr=gu(),h=””;
 arr.forEach(function(u,i){
 var o=u.oh,e=exp===u.u;
-h+=”<div class='card "+u.cc+"' data-u='"+u.u+"' style='animation-delay:"+i*0.05+"s'>”;
+h+=”<div class='card “+u.cc+(firstRender?” anim”:””)+”' data-u='”+u.u+”'”+(firstRender?” style='animation-delay:”+i*0.05+”s'”:””)+”>”;
 h+=”<div class='ch'><div class='ch-top'>”;
 h+=”<div class='ch-ico"+(o?" oh":"")+"'>”;
 h+=”<div class=‘ico-sub’”+(o?” style=‘color:rgba(0,210,190,0.4)’”:””)+”>”+( o?“HOME”:“UNIT”)+”</div>”;
@@ -393,7 +395,8 @@ h+=”</div>”;
 h+=”</div>”;
 });
 c.innerHTML=h;
-c.querySelectorAll(”[data-u]”).forEach(function(el){el.onclick=function(){exp=exp===el.dataset.u?null:el.dataset.u;ru()}});
+firstRender=false;
+c.querySelectorAll(“[data-u]”).forEach(function(el){el.onclick=function(e){if(e.target.closest('.ex'))return;exp=exp===el.dataset.u?null:el.dataset.u;ru()}});
 }
 
 function init(){
