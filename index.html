@@ -201,8 +201,15 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   background:rgba(255,255,255,0.003);border:1px solid rgba(255,255,255,0.012)}
 .stxt{font-family:var(--fm);font-size:8px;color:var(--stl);line-height:1.9;letter-spacing:.5px}
 .stxt b{color:var(--sil);font-weight:500}
-.foot{text-align:center;padding:24px 0 16px;
+.foot{text-align:center;padding:24px 0 8px;
   font-family:var(--fd);font-size:10px;color:#14121a;letter-spacing:4px;text-transform:uppercase}
+.gem{display:block;margin:0 auto 12px;width:fit-content;padding:6px 12px;
+  font-family:var(--fd);font-size:11px;color:rgba(0,210,190,0.08);letter-spacing:6px;
+  cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;
+  transition:color .6s,text-shadow .6s;animation:gemPulse 6s ease-in-out infinite}
+.gem:hover{color:rgba(0,210,190,0.18);text-shadow:0 0 8px rgba(0,210,190,0.06)}
+.gem.on{color:rgba(0,210,190,0.35);text-shadow:0 0 12px rgba(0,210,190,0.15)}
+@keyframes gemPulse{0%,100%{color:rgba(0,210,190,0.06)}50%{color:rgba(0,210,190,0.12)}}
 </style>
 </head>
 <body>
@@ -255,7 +262,8 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   <div class="sbox">
     <div class="stxt"><b>DATA</b> — Apartments.com · ApartmentHomeLiving · ApartmentList · ApartmentFinder · Ovation — March 20, 2026. Prices are total monthly incl. fees (±$20–30 between sources). Verify with leasing office.</div>
   </div>
-  <div class="foot" id="foot" style="cursor:default;-webkit-tap-highlight-color:transparent;user-select:none">Built for Faith · DK Fit · 2026</div>
+  <div class="foot">Built for Faith · DK Fit · 2026</div>
+  <div class="gem" id="gem">◇</div>
   <div class="neon-hr-dim"></div>
 </main>
 <script>
@@ -374,7 +382,7 @@ fb+=”<div class='pinfo'>Small (≤20"): $350 + $30/mo<br>Large (21–29"): $45
 fb+=”</div></div></div>”;
 document.getElementById(“feeBody”).innerHTML=fb;
 document.getElementById(“feeBtn”).onclick=function(){fees=!fees;document.getElementById(“feeBody”).style.display=fees?“block”:“none”;document.getElementById(“feeArr”).style.transform=fees?“rotate(180deg)”:“rotate(0)”};
-var ftc=0,ftt=0;document.getElementById(“foot”).onclick=function(){var now=Date.now();if(now-ftt>2000)ftc=0;ftt=now;ftc++;if(ftc>=3){ohio=!ohio;ftc=0;var f=document.getElementById(“foot”);f.style.color=ohio?”rgba(0,210,190,0.25)”:”#14121a”;ru();window.scrollTo({top:document.body.scrollHeight,behavior:”smooth”})}};
+document.getElementById(“gem”).onclick=function(){ohio=!ohio;var g=document.getElementById(“gem”);g.textContent=ohio?”◆”:”◇”;g.className=”gem”+(ohio?” on”:””);ru();if(ohio)window.scrollTo({top:document.body.scrollHeight,behavior:”smooth”})};
 }
 init();
 </script>
