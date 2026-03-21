@@ -1,6 +1,10 @@
-# Princess Gut Recovery Protocol
+# ShelteringPrincess
 
-Rebuild workspace for the Princess Gut Recovery Protocol PDF (v7 → v8).
+Apartment listings site — browse luxury apartment communities with interactive cards, filters, and detailed unit info.
 
-## Status
-- Waiting for source files (PDF + logos)
+## Features
+- Interactive property cards with expand/collapse details
+- Filter by bedroom count
+- Move-in cost breakdowns and community amenities
+- Mobile-responsive with smooth animations
+- GitHub Pages deployment
