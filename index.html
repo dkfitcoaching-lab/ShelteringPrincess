@@ -393,7 +393,15 @@ h+="</div>";
 h+="</div>";
 });
 c.innerHTML=h;
-c.querySelectorAll("[data-u]").forEach(function(el){el.onclick=function(){exp=exp===el.dataset.u?null:el.dataset.u;ru()}});
+c.querySelectorAll("[data-u]").forEach(function(el){
+  var tx,ty,tt;
+  el.ontouchstart=function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now()};
+  el.ontouchend=function(e){var t=e.changedTouches[0];
+    if(Date.now()-tt>300)return;
+    if(Math.abs(t.clientX-tx)>10||Math.abs(t.clientY-ty)>10)return;
+    e.preventDefault();exp=exp===el.dataset.u?null:el.dataset.u;ru()};
+  el.onclick=function(e){if(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)return;
+    exp=exp===el.dataset.u?null:el.dataset.u;ru()}});
 }
 
 function init(){
