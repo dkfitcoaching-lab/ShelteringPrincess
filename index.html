@@ -25,22 +25,38 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
   line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   min-height:100vh;min-height:100dvh}
 .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(0,210,190,0.012) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,210,190,0.012) 1px,transparent 1px);background-size:60px 60px}
+  background-image:linear-gradient(rgba(0,210,190,0.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,210,190,0.015) 1px,transparent 1px);background-size:60px 60px;
+  animation:gridDrift 120s linear infinite}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:60px 60px}}
 .bg-glow1{position:fixed;top:-30%;right:-20%;width:70vw;height:70vw;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,210,190,0.04) 0%,transparent 55%);pointer-events:none;z-index:0}
+  background:radial-gradient(circle,rgba(0,210,190,0.04) 0%,transparent 55%);
+  pointer-events:none;z-index:0;animation:glowBreathe1 15s ease-in-out infinite}
 .bg-glow2{position:fixed;bottom:-40%;left:-15%;width:80vw;height:80vw;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,210,190,0.025) 0%,transparent 50%);pointer-events:none;z-index:0}
+  background:radial-gradient(circle,rgba(0,210,190,0.025) 0%,transparent 50%);
+  pointer-events:none;z-index:0;animation:glowBreathe2 20s ease-in-out infinite}
+.bg-noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px 256px}
+@keyframes glowBreathe1{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes glowBreathe2{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes glow{0%,100%{opacity:.7}50%{opacity:1}}
-@keyframes neonPulse{0%,100%{box-shadow:0 0 8px rgba(0,210,190,0.15)}50%{box-shadow:0 0 22px rgba(0,210,190,0.35)}}
-@keyframes borderShimmer{0%{border-color:rgba(0,210,190,0.12)}50%{border-color:rgba(0,210,190,0.35)}100%{border-color:rgba(0,210,190,0.12)}}
+@keyframes glow{0%,100%{opacity:.75;text-shadow:0 0 6px rgba(224,56,56,0.15)}50%{opacity:1;text-shadow:0 0 14px rgba(224,56,56,0.35)}}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 8px rgba(0,210,190,0.15),inset 0 0 8px rgba(0,210,190,0.03)}50%{box-shadow:0 0 22px rgba(0,210,190,0.35),inset 0 0 14px rgba(0,210,190,0.06)}}
+@keyframes borderShimmer{0%,100%{border-color:rgba(0,210,190,0.12);box-shadow:0 0 20px rgba(0,210,190,0.04)}50%{border-color:rgba(0,210,190,0.35);box-shadow:0 0 30px rgba(0,210,190,0.1)}}
+@keyframes ohioReveal{from{opacity:0;transform:translateY(24px) scale(.97);box-shadow:0 0 0 rgba(0,210,190,0)}to{opacity:1;transform:translateY(0) scale(1);box-shadow:0 0 25px rgba(0,210,190,0.06)}}
+@keyframes revealDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gemFlash{0%{text-shadow:0 0 0 rgba(0,210,190,0)}30%{text-shadow:0 0 18px rgba(0,210,190,0.4)}100%{text-shadow:0 0 8px rgba(0,210,190,0.06)}}
+@keyframes hrShimmer{0%,100%{left:-60%}50%{left:100%}}
 .wrap{max-width:720px;margin:0 auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom));
   position:relative;z-index:1;animation:fadeUp .6s ease}
 @media(min-width:600px){.wrap{padding:48px 24px 32px}}
-.neon-hr{height:1px;width:100%;margin-bottom:28px;
+.neon-hr{height:1px;width:100%;margin-bottom:28px;position:relative;overflow:hidden;
   background:linear-gradient(90deg,transparent,rgba(0,210,190,0.25) 20%,rgba(0,210,190,0.6) 50%,rgba(0,210,190,0.25) 80%,transparent);
   box-shadow:0 0 12px rgba(0,210,190,0.12)}
+.neon-hr::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,255,224,0.3),transparent);
+  animation:hrShimmer 8s ease-in-out infinite}
 .neon-hr-dim{height:1px;width:100%;
   background:linear-gradient(90deg,transparent,rgba(0,210,190,0.12) 50%,transparent)}
 .eyebrow{font-family:var(--fm);font-size:9px;letter-spacing:4px;text-transform:uppercase;
@@ -99,10 +115,14 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
 .units{display:flex;flex-direction:column;gap:10px}
 .card{padding:18px;border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;
   background:linear-gradient(135deg,rgba(255,255,255,0.012),rgba(255,255,255,0.003));
-  border:1px solid rgba(255,255,255,0.035);transition:all .3s;animation:fadeUp .35s ease both}
+  border:1px solid rgba(255,255,255,0.035);
+  transition:border-color .3s,background .3s,box-shadow .3s,transform .15s;
+  animation:fadeUp .35s ease both}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
-.card:active{transform:scale(.995)}
-.card:hover{border-color:rgba(255,255,255,0.07);background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.006))}
+.card:active{transform:scale(.988)}
+.card:hover{border-color:rgba(255,255,255,0.07);
+  background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.006));
+  box-shadow:0 2px 20px rgba(0,0,0,0.15)}
 .card.tp{border-color:rgba(0,210,190,0.2);
   background:linear-gradient(135deg,rgba(0,210,190,0.03),rgba(0,210,190,0.005));
   box-shadow:0 0 18px rgba(0,210,190,0.04)}
@@ -145,7 +165,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
 .price-s{font-family:var(--fm);font-size:9px;color:var(--stl);letter-spacing:1px}
 .arrow{font-family:var(--fd);font-size:16px;color:var(--stl);transition:transform .3s;margin-left:8px}
 .arrow.open{transform:rotate(180deg)}
-.ex{padding-top:18px;margin-top:16px;border-top:1px solid rgba(255,255,255,0.03);animation:fadeUp .25s ease}
+.ex{padding-top:18px;margin-top:16px;border-top:1px solid rgba(255,255,255,0.03);animation:revealDown .35s cubic-bezier(0.16,1,0.3,1) both}
 .ex-box{padding:16px 18px;margin-bottom:16px;border-radius:3px;
   background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.025)}
 .ex-box.oh{background:rgba(0,210,190,0.03);border-color:rgba(0,210,190,0.1)}
@@ -207,7 +227,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
 .stxt b{color:var(--sil);font-weight:500}
 .foot{text-align:center;padding:24px 0 calc(8px + env(safe-area-inset-bottom));
   font-family:var(--fd);font-size:10px;color:#14121a;letter-spacing:4px;text-transform:uppercase}
-.gem{display:block;margin:0 auto 12px;width:fit-content;padding:6px 12px;
+.gem{display:block;margin:0 auto 12px;width:fit-content;padding:2px 6px;
   font-family:var(--fd);font-size:11px;color:rgba(0,210,190,0.08);letter-spacing:6px;
   cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;
   transition:color .6s,text-shadow .6s;animation:gemPulse 6s ease-in-out infinite}
@@ -220,6 +240,7 @@ body{background:var(--bk);color:var(--pearl);font-family:var(--fb);font-size:15p
 <div class="bg-grid"></div>
 <div class="bg-glow1"></div>
 <div class="bg-glow2"></div>
+<div class="bg-noise"></div>
 <main class="wrap" role="main" aria-label="Faith — Housing Search">
   <div class="neon-hr"></div>
   <div class="eyebrow">Emergency Housing · Floor 3 · Under $2K</div>
@@ -386,7 +407,7 @@ fb+=”<div class='pinfo'>Small (≤20"): $350 + $30/mo<br>Large (21–29"): $45
 fb+=”</div></div></div>”;
 document.getElementById(“feeBody”).innerHTML=fb;
 document.getElementById(“feeBtn”).onclick=function(){fees=!fees;document.getElementById(“feeBody”).style.display=fees?“block”:“none”;document.getElementById(“feeArr”).style.transform=fees?“rotate(180deg)”:“rotate(0)”};
-document.getElementById(“gem”).onclick=function(){ohio=!ohio;var g=document.getElementById(“gem”);g.textContent=ohio?”◆”:”◇”;g.className=”gem”+(ohio?” on”:””);ru();if(ohio)window.scrollTo({top:document.body.scrollHeight,behavior:”smooth”})};
+document.getElementById(“gem”).onclick=function(){ohio=!ohio;var g=document.getElementById(“gem”);g.textContent=ohio?”◆”:”◇”;g.className=”gem”+(ohio?” on”:””);g.style.animation=”none”;g.offsetHeight;g.style.animation=ohio?”gemFlash .5s ease-out”:”gemPulse 6s ease-in-out infinite”;ru();if(ohio){var oc=document.querySelector(“.card.ohio”);if(oc)oc.style.animation=”ohioReveal .6s cubic-bezier(0.16,1,0.3,1) both”;window.scrollTo({top:document.body.scrollHeight,behavior:”smooth”})}};
 }
 init();
 </script>
